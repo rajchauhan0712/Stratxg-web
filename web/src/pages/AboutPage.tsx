@@ -21,7 +21,7 @@ export function AboutPage() {
 
       <Section title={whoWeAre.title}>
         <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
-          <div className="space-y-5 text-ink-muted leading-relaxed whitespace-pre-line">
+          <div className="space-y-5 text-ink-muted leading-relaxed whitespace-pre-line text-justify">
             <p>{whoWeAre.body}</p>
             <ul className="space-y-3 text-ink">
               <li className="pl-4 border-l-2 border-accent">{whoWeAre.credo}</li>
