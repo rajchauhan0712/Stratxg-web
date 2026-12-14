@@ -68,53 +68,60 @@ export function ContactPage() {
         background={contact.pageTitle.background}
       />
 
-      <Section title={contact.heading} description={contact.intro}>
-        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-          <aside className="space-y-6">
-            <p className="font-display text-lg text-brand">{contact.tagline}</p>
-            <div className="space-y-4 text-sm text-ink-muted">
-              <p className="flex gap-3">
-                <MapPin className="shrink-0 text-accent-dark mt-0.5" size={18} />
-                <span>{contact.address}</span>
-              </p>
-              {contact.phones.map((phone) => (
-                <a
-                  key={phone}
-                  href={`tel:${phone.replace(/\s/g, '')}`}
-                  className="flex gap-3 hover:text-brand transition-colors"
-                >
-                  <Phone className="shrink-0 text-accent-dark" size={18} />
-                  {phone}
-                </a>
-              ))}
-              {contact.emails.map((email) => (
-                <a
-                  key={email}
-                  href={`mailto:${email}`}
-                  className="flex gap-3 hover:text-brand transition-colors"
-                >
-                  <Mail className="shrink-0 text-accent-dark" size={18} />
-                  {email}
-                </a>
-              ))}
-            </div>
+      <Section>
+        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+          <div className="space-y-10">
+            <header>
+              <h2 className="text-3xl md:text-4xl text-balance text-ink">{contact.heading}</h2>
+              <p className="mt-4 text-lg leading-relaxed text-ink-muted">{contact.intro}</p>
+            </header>
 
-            <div className="pt-4 border-t border-line">
-              <p className="font-display text-xs font-semibold uppercase tracking-[0.14em] text-accent-dark mb-3">
-                Presence
-              </p>
-              <p className="text-sm text-ink-muted mb-2">
-                India: {contact.presence.india.join(' · ')}
-              </p>
-              <p className="text-sm text-ink-muted">
-                International: {contact.presence.international.join(' · ')}
-              </p>
-            </div>
-          </aside>
+            <aside className="space-y-6">
+              <p className="font-display text-lg text-brand">{contact.tagline}</p>
+              <div className="space-y-4 text-sm text-ink-muted">
+                <p className="flex gap-3">
+                  <MapPin className="shrink-0 text-accent-dark mt-0.5" size={18} />
+                  <span>{contact.address}</span>
+                </p>
+                {contact.phones.map((phone) => (
+                  <a
+                    key={phone}
+                    href={`tel:${phone.replace(/\s/g, '')}`}
+                    className="flex gap-3 hover:text-brand transition-colors"
+                  >
+                    <Phone className="shrink-0 text-accent-dark" size={18} />
+                    {phone}
+                  </a>
+                ))}
+                {contact.emails.map((email) => (
+                  <a
+                    key={email}
+                    href={`mailto:${email}`}
+                    className="flex gap-3 hover:text-brand transition-colors"
+                  >
+                    <Mail className="shrink-0 text-accent-dark" size={18} />
+                    {email}
+                  </a>
+                ))}
+              </div>
+
+              <div className="pt-4 border-t border-line">
+                <p className="font-display text-xs font-semibold uppercase tracking-[0.14em] text-accent-dark mb-3">
+                  Presence
+                </p>
+                <p className="text-sm text-ink-muted mb-2">
+                  India: {contact.presence.india.join(' · ')}
+                </p>
+                <p className="text-sm text-ink-muted">
+                  International: {contact.presence.international.join(' · ')}
+                </p>
+              </div>
+            </aside>
+          </div>
 
           <form
             onSubmit={onSubmit}
-            className="rounded-2xl border border-line bg-surface-elevated p-6 md:p-8 space-y-5"
+            className="self-start rounded-2xl border border-line bg-surface-elevated p-6 md:p-8 space-y-5 shadow-[0_1px_2px_rgba(54,17,52,0.04),0_12px_32px_-12px_rgba(54,17,52,0.12)]"
             noValidate
           >
             {(
@@ -125,15 +132,11 @@ export function ContactPage() {
               ] as const
             ).map(([key, label, type]) => (
               <label key={key} className="block">
-                <span className="font-display text-sm text-ink mb-1.5 block">
-                  {label}
-                </span>
+                <span className="font-display text-sm text-ink mb-1.5 block">{label}</span>
                 <input
                   type={type}
                   value={form[key]}
-                  onChange={(e) =>
-                    setForm((prev) => ({ ...prev, [key]: e.target.value }))
-                  }
+                  onChange={(e) => setForm((prev) => ({ ...prev, [key]: e.target.value }))}
                   className="w-full rounded-md border border-line bg-white px-3.5 py-2.5 text-ink outline-none transition-[border-color,box-shadow] focus:border-brand/40 focus:shadow-[0_0_0_3px_rgba(54,17,52,0.08)]"
                   required={key !== 'phone'}
                 />
@@ -141,14 +144,10 @@ export function ContactPage() {
             ))}
 
             <label className="block">
-              <span className="font-display text-sm text-ink mb-1.5 block">
-                Comment*
-              </span>
+              <span className="font-display text-sm text-ink mb-1.5 block">Comment*</span>
               <textarea
                 value={form.message}
-                onChange={(e) =>
-                  setForm((prev) => ({ ...prev, message: e.target.value }))
-                }
+                onChange={(e) => setForm((prev) => ({ ...prev, message: e.target.value }))}
                 rows={5}
                 required
                 className="w-full rounded-md border border-line bg-white px-3.5 py-2.5 text-ink outline-none resize-y min-h-28 transition-[border-color,box-shadow] focus:border-brand/40 focus:shadow-[0_0_0_3px_rgba(54,17,52,0.08)]"
