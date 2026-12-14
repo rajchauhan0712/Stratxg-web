@@ -8,11 +8,16 @@ import { ExternalLink } from 'lucide-react'
 
 export function AboutPage() {
   const { pageTitle, whoWeAre, recognitions, leaders, usp } = about
-  const seo = pageSeo.about
+  const seo = pageSeo.aboutOld
 
   return (
     <>
-      <Seo title={seo.title} description={seo.description} path={seo.path} />
+      <Seo
+        title={seo.title}
+        description={seo.description}
+        path={seo.path}
+        noIndex
+      />
       <PageHero
         title={pageTitle.title}
         subtitle={pageTitle.subtitle}

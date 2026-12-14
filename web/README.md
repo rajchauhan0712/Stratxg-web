@@ -42,7 +42,8 @@ Copy `.env.example` to `.env` if needed:
 | Path | Page |
 | --- | --- |
 | `/` | Home |
-| `/about` | About |
+| `/about` | About (new design, `AboutNewPage`) |
+| `/about-old` | Previous About page (`AboutPage`, not indexed) |
 | `/advisors` | Advisors |
 | `/clients` | Clients & partners |
 | `/industries` | Industries landing |

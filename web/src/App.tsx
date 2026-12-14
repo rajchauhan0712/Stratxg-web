@@ -3,6 +3,7 @@ import { Toaster } from 'sonner'
 import { PageShell } from './components/layout/PageShell'
 import { HomePage } from './pages/HomePage'
 import { AboutPage } from './pages/AboutPage'
+import { AboutNewPage } from './pages/AboutNewPage'
 import { AdvisorsPage } from './pages/AdvisorsPage'
 import { ClientsPage } from './pages/ClientsPage'
 import { IndustriesPage } from './pages/IndustriesPage'
@@ -14,7 +15,8 @@ export default function App() {
       <Routes>
         <Route element={<PageShell />}>
           <Route index element={<HomePage />} />
-          <Route path="about" element={<AboutPage />} />
+          <Route path="about" element={<AboutNewPage />} />
+          <Route path="about-old" element={<AboutPage />} />
           <Route path="advisors" element={<AdvisorsPage />} />
           <Route path="clients" element={<ClientsPage />} />
           <Route path="industries" element={<IndustriesPage />} />

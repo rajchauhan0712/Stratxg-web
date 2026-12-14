@@ -20,10 +20,16 @@ export const pageSeo = {
     path: '/',
   },
   about: {
+    title: `About StratXG | Business Consulting & Digital Transformation Firm`,
+    description:
+      'StratXG is a business consulting and digital transformation firm. We help enterprises with strategy, operational excellence, AI-led technology and program governance.',
+    path: '/about',
+  },
+  aboutOld: {
     title: `About | ${site.name}`,
     description:
       'Learn who StratXG is — a digital consulting firm reinvigorating growth through strategic repositioning, knowledge services, and innovative technologies.',
-    path: '/about',
+    path: '/about-old',
   },
   advisors: {
     title: `Advisors | ${site.name}`,
