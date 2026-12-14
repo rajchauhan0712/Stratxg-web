@@ -28,3 +28,10 @@ export const externalLinks = [
   { label: 'Media', href: `${site.legacyBaseUrl}/media.php` },
   { label: 'Login', href: `${site.legacyBaseUrl}/login.php` },
 ] as const
+
+export const footerExploreLinks = [
+  { label: 'Academy', href: `${site.legacyBaseUrl}/academy.php` },
+  { label: 'Media', href: `${site.legacyBaseUrl}/media.php` },
+  { label: 'VentureCap', href: `${site.legacyBaseUrl}/vc.php` },
+  { label: 'Corporate responsibility', href: `${site.legacyBaseUrl}/csr.php` },
+] as const
