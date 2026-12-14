@@ -119,14 +119,15 @@ export const aboutNew = {
         linkedin: 'https://www.linkedin.com/in/somdev-singh-mle-92426112/',
         bio: "Somdev is a management consultant and transformation leader with 23 years of experience across telecom, financial services, IT-enabled services, utilities and infrastructure. He leads StratXG's work in business operations and transformation, disruptive innovation and process digitisation, and has led large programs in both B2B and B2C businesses. He holds a Leadership Excellence certification from Harvard, is a Certified Corporate Director, is PMP-trained and is a Lean Six Sigma Master Black Belt. He also serves as an Industry Mentor at VIT University.",
       },
-      {
-        name: 'Deepak Sethi',
-        role: 'Chief, Centre of Excellence',
-        image: '/images/team/04.jpg',
-        linkedin:
-          'https://www.linkedin.com/in/deepak-sethi-pmp-lean-six-sigma-ims-iso-nabh-nabl-b646b9135/',
-        bio: 'Deepak is a subject-matter expert in project management and business process re-engineering, and a Certified Six Sigma Black Belt and Lean Professional. He advises organisations in healthcare, automotive and auto ancillaries, telecom, highways, utilities, water treatment and customer service delivery on process excellence, ISO management systems, and manufacturing practices at OEM and ancillary level.',
-      },
+      // Hidden from the Leadership section for now; uncomment to restore.
+      // {
+      //   name: 'Deepak Sethi',
+      //   role: 'Chief, Centre of Excellence',
+      //   image: '/images/team/04.jpg',
+      //   linkedin:
+      //     'https://www.linkedin.com/in/deepak-sethi-pmp-lean-six-sigma-ims-iso-nabh-nabl-b646b9135/',
+      //   bio: 'Deepak is a subject-matter expert in project management and business process re-engineering, and a Certified Six Sigma Black Belt and Lean Professional. He advises organisations in healthcare, automotive and auto ancillaries, telecom, highways, utilities, water treatment and customer service delivery on process excellence, ISO management systems, and manufacturing practices at OEM and ancillary level.',
+      // },
       {
         name: 'Mohenish Gupta',
         role: 'Chief Digital Officer',

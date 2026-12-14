@@ -220,7 +220,7 @@ export function AboutNewPage() {
         title={leaders.title}
         className="bg-surface-elevated"
       >
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2">
           {leaders.people.map((person, i) => (
             <Reveal key={person.name} index={i} className="min-w-0">
               <LeaderCard person={person} />
