@@ -34,7 +34,7 @@ export const pageSeo = {
   advisors: {
     title: `Advisors | ${site.name}`,
     description:
-      'Meet StratXG advisors guiding strategy, transformation, and growth programs for enterprises across India.',
+      "Meet StratXG's advisory council: senior practitioners in strategy, digital technology, industry and people transformation who guide our consulting and digital transformation engagements.",
     path: '/advisors',
   },
   clients: {
