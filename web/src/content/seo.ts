@@ -55,6 +55,12 @@ export const pageSeo = {
       'News, recognitions, alliances and events from StratXG, a business consulting and digital transformation firm.',
     path: '/media',
   },
+  academy: {
+    title: `StratXG Academy | Lean Six Sigma, Project Management & Digital Certifications`,
+    description:
+      'StratXG Academy offers accredited certifications and practical programs in Lean Six Sigma, project management, data and digital skills, leadership, and compliance and safety.',
+    path: '/academy',
+  },
   contact: {
     title: `Contact | ${site.name}`,
     description:
