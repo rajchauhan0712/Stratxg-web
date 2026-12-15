@@ -38,13 +38,6 @@ const accentText: Record<AcademyAccent, string> = {
   accentDark: 'text-accent-dark',
 }
 
-const accentIcon: Record<AcademyAccent, string> = {
-  brand: 'bg-brand text-white',
-  accent: 'bg-accent text-ink',
-  brandSoft: 'bg-brand-soft text-white',
-  accentDark: 'bg-accent-dark text-white',
-}
-
 const accentMark: Record<AcademyAccent, string> = {
   brand: 'bg-brand/[0.08] text-brand',
   accent: 'bg-accent/18 text-accent-dark',
@@ -180,22 +173,27 @@ export function AcademyPage() {
           </p>
         </header>
 
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {ways.items.map((item, i) => {
             const Icon = wayIcons[item.icon]
             return (
               <Reveal key={item.title} index={i % 3} className="min-w-0 h-full">
-                <article className="relative flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface-elevated p-6 pt-7 transition-[border-color,transform] duration-[var(--duration-base)] ease-[var(--ease-out-quart)] hover:border-brand/25 hover:-translate-y-0.5">
-                  <span
-                    aria-hidden="true"
-                    className={`absolute inset-x-0 top-0 h-1 ${accentBar[item.accent]}`}
-                  />
-                  <div
-                    className={`mb-4 grid size-11 place-items-center rounded-xl ${accentIcon[item.accent]}`}
-                  >
-                    <Icon size={20} strokeWidth={2} aria-hidden="true" />
+                <article className="flex h-full flex-col rounded-xl border border-line bg-surface-elevated p-5 md:p-6 transition-[border-color,background-color] duration-[var(--duration-base)] ease-[var(--ease-out-quart)] hover:border-brand/25 hover:bg-white">
+                  <div className="mb-5 flex items-center gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-brand/[0.07] text-brand"
+                    >
+                      <Icon size={18} strokeWidth={1.75} />
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="font-display text-[11px] font-bold uppercase tracking-[0.14em] tabular-nums text-accent-dark"
+                    >
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
                   </div>
-                  <h3 className="font-display text-lg font-semibold text-brand mb-2">
+                  <h3 className="font-display text-lg font-semibold text-brand mb-2 text-balance">
                     {item.title}
                   </h3>
                   <p className="text-sm leading-relaxed text-ink-muted">
