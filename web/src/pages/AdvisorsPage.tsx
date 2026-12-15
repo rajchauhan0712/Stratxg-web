@@ -8,6 +8,7 @@ import {
 import { pageSeo } from '../content/seo'
 import { Seo } from '../components/Seo'
 import { Button } from '../components/ui/Button'
+import { PageHero } from '../components/ui/PageHero'
 import { Reveal } from '../components/ui/Reveal'
 import { Section } from '../components/ui/Section'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
@@ -65,49 +66,30 @@ export function AdvisorsPage() {
     <>
       <Seo title={seo.title} description={seo.description} path={seo.path} />
 
-      {/* HERO — same padding band as PageHero; image anchored so faces stay in frame */}
-      <section className="relative isolate overflow-hidden bg-brand text-white">
-        <img
-          src={pageTitle.background}
-          alt=""
-          width={1600}
-          height={600}
-          decoding="async"
-          loading="eager"
-          fetchPriority="low"
-          className="absolute inset-0 h-full w-full object-cover object-[center_18%] opacity-45"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-brand via-brand/88 to-brand/55" />
-        <div className="absolute inset-0 bg-gradient-to-b from-brand/25 via-transparent to-brand/70" />
-
-        <div className="relative mx-auto max-w-6xl px-5 md:px-8 py-24 md:py-32">
-          <p className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-4">
-            {pageTitle.eyebrow}
-          </p>
-          <h1 className="max-w-3xl text-4xl md:text-5xl text-balance text-white">
-            {pageTitle.title}
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg text-white/80 leading-relaxed">
-            {pageTitle.subtitle}
-          </p>
-
-          <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-4 md:gap-x-10">
-            {stats.map((stat) => (
-              <div key={stat.label} className="min-w-[7rem]">
-                <dt className="sr-only">{stat.label}</dt>
-                <dd>
-                  <span className="block font-display text-2xl md:text-3xl font-semibold tabular-nums leading-none text-white">
-                    {stat.value}
-                  </span>
-                  <span className="mt-1 block text-sm text-white/70">
-                    {stat.label}
-                  </span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+      <PageHero
+        title={pageTitle.title}
+        subtitle={pageTitle.subtitle}
+        background={pageTitle.background}
+        eyebrow={pageTitle.eyebrow}
+        imageClassName="object-[center_18%] opacity-45"
+        overlay="photo"
+      >
+        <dl className="mt-4 flex flex-wrap gap-x-8 gap-y-3 md:gap-x-10">
+          {stats.map((stat) => (
+            <div key={stat.label} className="min-w-[7rem]">
+              <dt className="sr-only">{stat.label}</dt>
+              <dd>
+                <span className="block font-display text-xl md:text-2xl font-semibold tabular-nums leading-none text-white">
+                  {stat.value}
+                </span>
+                <span className="mt-0.5 block text-sm text-white/70">
+                  {stat.label}
+                </span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </PageHero>
 
       {/* INTRO */}
       <Section>

@@ -44,9 +44,9 @@ export const pageSeo = {
     path: '/clients',
   },
   industries: {
-    title: `Industries | ${site.name}`,
+    title: `Industries | StratXG Business Consulting & Digital Transformation`,
     description:
-      'StratXG industry expertise across healthcare, infrastructure, edutainment, IT, NBFC, renewable energy, smart cities, and utilities.',
+      'StratXG brings business consulting and digital transformation to infrastructure, energy, utilities, smart cities, manufacturing, healthcare, insurance and education.',
     path: '/industries',
   },
   contact: {

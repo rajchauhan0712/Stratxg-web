@@ -1,72 +1,218 @@
-export const industries = [
-  {
-    slug: 'edu',
-    title: 'Disrupting Digital Learning Experience',
-    navLabel: 'Edutainment',
-    summary:
-      'E Learning, Corporate Videos, Product Videos, K12 Digital Content. Providing customized learning solutions to organizations worldwide — customize eLearning and Mobile courses, Learning Technology (LMS, Learning Apps, assessment systems), Animated Explainer Videos, and translation, audio recording, and localization services.',
+export type IndustryAccent = 'brand' | 'accent' | 'brandSoft' | 'accentDark'
+
+export type IndustryLink =
+  | { kind: 'internal'; to: string }
+  | { kind: 'legacy'; slug: string }
+
+export const industriesPage = {
+  pageTitle: {
+    eyebrow: 'Industries',
+    title: 'Industries we transform',
+    subtitle:
+      'We combine sector know-how with consulting and digital delivery to solve the problems that matter most in each industry we serve.',
+    background: '/images/bg/03.jpg',
   },
-  {
-    slug: 'healthcare',
-    title: 'Hospital Management System',
-    navLabel: 'Healthcare',
-    summary:
-      'Offer enhanced patient care while achieving operational efficiency and maximizing revenue. The Hospital Management Software (HMS) is a modern solution that enables medical facilities to overcome the biggest challenges in healthcare delivery today — manage departments, patients, and staff; improve patient experience; reduce revenue leakages; efficient billing and paperless operations.',
+
+  approach: {
+    eyebrow: 'Our approach',
+    title: 'One method, tailored to every sector',
+    lead: 'Every industry has its own regulations, economics and ways of working. Our approach stays the same: understand the business first, then bring in technology where it creates measurable value.',
+    steps: [
+      {
+        label: '01 · Diagnose',
+        title: 'Understand the business',
+        body: 'Map processes, costs, risks and revenue leakages against sector benchmarks.',
+        accent: 'brand' as const,
+      },
+      {
+        label: '02 · Design',
+        title: 'Shape the change',
+        body: 'Redesign the operating model, governance and processes, with a clear business case.',
+        accent: 'accent' as const,
+      },
+      {
+        label: '03 · Digitise',
+        title: 'Build the systems',
+        body: 'Deploy our platforms or custom solutions using AI, IoT, analytics and automation.',
+        accent: 'brandSoft' as const,
+      },
+      {
+        label: '04 · Deliver',
+        title: 'Sustain the results',
+        body: 'Program governance, training and continual improvement until the benefits are realised.',
+        accent: 'accentDark' as const,
+      },
+    ],
   },
-  {
-    slug: 'infra',
-    title: 'Project Bidding To Project Completion Consulting & Digital Solutions',
-    navLabel: 'Infrastructure / EPC',
-    summary:
-      'EPC consulting and digital solutions spanning Blockchain & Machine Learning based EPC Procurement, Document Management System bringing stakeholders into the same workspace, and Project Management Consulting (PMC) with end-to-end tracking, command center monitoring, and crises control / employee safety (SOS).',
+
+  sectors: {
+    eyebrow: 'Sector expertise',
+    title: 'Where we create impact',
   },
-  {
-    slug: 'it',
-    title: 'Information Technology',
-    navLabel: 'Information Technology',
-    summary:
-      'Be Ready for A Smarter Tomorrow. Coverage across Artificial Intelligence, Machine Learning, Blockchain, Internet of Things, Big Data, Advanced Analytics, Digital Reality, Cloud Native Development, API Brokerage Management, Robotics Process Automation, and Serverless Computing — including Legacy Modernisation to reduce IT complexity and improve process flexibility.',
+
+  industries: [
+    {
+      id: 'infra',
+      tag: 'Infrastructure & EPC',
+      title: 'From project bidding to project completion',
+      summary:
+        'Large capital projects lose value through delays, cost overruns and scattered information. We help owners, EPC contractors and PMCs run projects with control and visibility.',
+      help: [
+        'Project management consulting and Digital PMO setup',
+        'Earned-value tracking, command-centre monitoring and stakeholder reporting',
+        'Digital procurement, document management and site safety',
+      ],
+      chips: ['Digital PMO', 'BSafe.ai', 'Document Management'],
+      cta: { label: 'Explore Infrastructure & EPC', link: { kind: 'legacy', slug: 'infra' } },
+      accent: 'brand' as IndustryAccent,
+    },
+    {
+      id: 'energy',
+      tag: 'Energy, Oil & Gas, Renewables',
+      title: 'Safer, cleaner and compliance-ready operations',
+      summary:
+        'Energy companies face rising safety expectations, decarbonisation targets and carbon-border rules. We help them operate safely and report with confidence.',
+      help: [
+        'EHS transformation, permit-to-work and incident management',
+        'ESG, GHG and CBAM readiness and reporting',
+        'Battery and asset lifecycle intelligence for renewables and e-mobility',
+      ],
+      chips: ['BSafe.ai', 'ESG & CBAM Intelligence', 'VoltCore'],
+      cta: { label: 'Discuss an energy engagement', link: { kind: 'internal', to: '/contact' } },
+      accent: 'accent' as IndustryAccent,
+    },
+    {
+      id: 'utility',
+      tag: 'Utilities: Water, Power & Gas',
+      title: 'Stopping revenue leakage, improving customer service',
+      summary:
+        'Utilities need to collect what they bill and serve customers better while ageing networks get harder to run. We modernise the order-to-cash cycle and field operations.',
+      help: [
+        'Revenue cycle management and revenue assurance',
+        'Customer care, commercial and O&M process digitisation',
+        'Energy management and field-force automation',
+      ],
+      chips: ['Revenue Assurance', 'Field Force Automation', 'Analytics'],
+      cta: { label: 'Explore Utilities', link: { kind: 'legacy', slug: 'utility' } },
+      accent: 'brandSoft' as IndustryAccent,
+    },
+    {
+      id: 'smartcity',
+      tag: 'Smart Cities & Urban Services',
+      title: 'Cities that see, respond and recover more',
+      summary:
+        'Urban bodies must deliver safer, cleaner services with limited budgets. We bring connected, data-driven solutions to city operations and waste management.',
+      help: [
+        'AI and IoT-based surveillance, traffic, parking and emergency alerts',
+        'Integrated command centres and smart grid utilities',
+        'Municipal solid waste and waste-to-energy consulting',
+      ],
+      chips: ['Command Centre', 'AI Video Analytics', 'Waste-to-Energy'],
+      cta: { label: 'Explore Smart Cities', link: { kind: 'legacy', slug: 'smartcity' } },
+      accent: 'accentDark' as IndustryAccent,
+    },
+    {
+      id: 'manufacturing',
+      tag: 'Manufacturing & Industrial',
+      title: 'Zero defects, zero harm, lower cost',
+      summary:
+        'Manufacturers compete on quality, cost and safety. We combine operational excellence with digital tools on the shop floor.',
+      help: [
+        'Lean Six Sigma, quality circles and ISO management systems',
+        'Industrial safety, including confined-space and high-risk work',
+        'ERP and production tracking, including textile and apparel',
+      ],
+      chips: ['CirclX', 'BSafe.ai', 'Audit.ai', 'Textile ERP'],
+      cta: { label: 'Explore Manufacturing', link: { kind: 'legacy', slug: 'textile' } },
+      accent: 'brand' as IndustryAccent,
+    },
+    {
+      id: 'healthcare',
+      tag: 'Healthcare',
+      title: 'Better patient care, efficient hospitals',
+      summary:
+        'Hospitals and fertility chains need to improve patient experience while controlling costs and revenue leakage. We help them run as connected, paperless organisations.',
+      help: [
+        'Hospital operations, billing and revenue-cycle improvement',
+        'Patient apps, portals and digital front doors',
+        'Quality accreditation readiness, clinical training and infection control',
+      ],
+      chips: ['Hospital Management System', 'Patient Apps', 'LearnXG'],
+      cta: { label: 'Explore Healthcare', link: { kind: 'legacy', slug: 'healthcare' } },
+      accent: 'accent' as IndustryAccent,
+    },
+    {
+      id: 'bfsi',
+      tag: 'Insurance & Financial Services',
+      title: 'Faster operations, tighter compliance',
+      summary:
+        'Insurers and financial firms need faster service and stronger controls. We streamline core operations and shared services, and build in compliance.',
+      help: [
+        'Point-of-sale, claims, renewals and settlement processes',
+        'Shared services across HR, finance, supply chain and IT',
+        'Revenue assurance, internal audit, risk and compliance',
+      ],
+      chips: ['Process Automation', 'Audit.ai', 'Digital Payments'],
+      cta: { label: 'Explore Insurance & Financial Services', link: { kind: 'legacy', slug: 'insurance' } },
+      accent: 'brandSoft' as IndustryAccent,
+    },
+    {
+      id: 'education',
+      tag: 'Education & Learning',
+      title: 'Learning that engages and scales',
+      summary:
+        'Institutions and corporate L&D teams need learning that people complete and apply. We design content, platforms and academies that do that.',
+      help: [
+        'Custom e-learning, mobile courses and K-12 digital content',
+        'LMS, learning apps and assessment systems',
+        'Explainer videos, translation and localisation',
+      ],
+      chips: ['LearnXG', 'SCORM Content', 'Digital Academies'],
+      cta: { label: 'Explore Education & Learning', link: { kind: 'legacy', slug: 'edu' } },
+      accent: 'accentDark' as IndustryAccent,
+    },
+  ],
+
+  jumpLinks: [
+    { href: '#infra', label: 'Infrastructure & EPC' },
+    { href: '#energy', label: 'Energy & Oil and Gas' },
+    { href: '#utility', label: 'Utilities' },
+    { href: '#smartcity', label: 'Smart Cities' },
+    { href: '#manufacturing', label: 'Manufacturing' },
+    { href: '#healthcare', label: 'Healthcare' },
+    { href: '#bfsi', label: 'Insurance & Financial Services' },
+    { href: '#education', label: 'Education & Learning' },
+  ],
+
+  tech: {
+    eyebrow: 'Across every industry',
+    title: 'Technology we bring to every sector',
+    lead: 'Our in-house technology teams apply the right tools to each problem, and modernise legacy systems to reduce IT complexity.',
+    items: [
+      'Artificial Intelligence & ML',
+      'Internet of Things',
+      'Advanced Analytics & Big Data',
+      'Robotic Process Automation',
+      'Blockchain',
+      'Cloud-Native Development',
+      'Mobile & Web Platforms',
+      'ERP Enablement',
+      'Legacy Modernisation',
+      'Cyber Security',
+    ],
   },
-  {
-    slug: 'insurance',
-    title: 'Insurance',
-    navLabel: 'Insurance',
-    summary:
-      'Shared Services across Human Resource, Finance, Supply Chain, and Information Technology; Core Business Operations for Point of Sale, Customer Support, Claim Processing, Renewal & Settlements; Compliances / Regulatory covering Revenue Assurance, Internal Audit, Brand Management, and Risk & Compliance.',
+
+  cta: {
+    title: "Don't see your industry?",
+    body: "Our methods work wherever operations, quality, safety and technology meet. Tell us about your challenge and we'll put together the right team.",
+    primary: { label: 'Talk to us', to: '/contact' },
   },
-  {
-    slug: 'msw',
-    title: 'Muncipal Solid Waste Management',
-    navLabel: 'Municipal Solid Waste',
-    summary:
-      'End-To-End Consulting And Digital Solutions On Waste-To-Energy. Covers municipal solid waste core process management, composting as a natural biological process under controlled aerobic conditions, and waste-to-energy as a way to recover valuable resources complementary to recycling.',
-  },
-  {
-    slug: 'smartcity',
-    title: 'Smart City',
-    navLabel: 'Smart City',
-    summary:
-      'Be Ready for A Smarter Tomorrow. AI, IOT AND RPA BASED SMART DIGITAL SOLUTIONS — face recognition, perimeter watch, AI traffic monitoring, CCTV suspect tracking, parking management, emergency alert management, smart grid utilities, field force automation, command center, and data engineering.',
-  },
-  {
-    slug: 'textile',
-    title: 'Textile ERP',
-    navLabel: 'Textile',
-    summary:
-      "stratXG Textile ERP - Cutting, Stitching, Embroidery, Buttoning, Washing till Dispatch. Helps to Tracks Costing, Reduce Wastage, Track Fabric Process & Jobworks. India's one of the leading ERP solution company that provides a true cloud-based solution for any kind of Textile manufacturing sectors.",
-  },
-  {
-    slug: 'utility',
-    title: 'Utility Solutions(Water, Power & Gas)',
-    navLabel: 'Utility',
-    summary:
-      'Utility Digital Solutions across customer care, commercial, operations and maintenance, energy management / revenue assurance, and more. StratXG delivers innovative business models for Revenue Cycle Management targeted at customer centric organisations — automation and monitoring of key Order-to-Cash processes for Water, Waste, Power, and Gas.',
-  },
-  {
-    slug: 'cnf-space',
-    title: 'CONFINED SPACE',
-    navLabel: 'Confined Space',
-    summary:
-      'CONFINED SPACE SAFETY. A confined space is a space that is completely or partially enclosed which is not designed to be occupied by people but may be occupied for work, with limited means for entrance and exit — ditches, tanks, bins, chemical reactors, sewer manholes, underground maintenance spaces, etc.',
-  },
-]
+} as const
+
+/** @deprecated Prefer industriesPage.industries — kept for any older imports. */
+export const industries = industriesPage.industries.map((item) => ({
+  slug: item.id,
+  title: item.title,
+  navLabel: item.tag,
+  summary: item.summary,
+}))
