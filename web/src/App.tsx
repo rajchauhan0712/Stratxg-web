@@ -8,6 +8,7 @@ import { AdvisorsPage } from './pages/AdvisorsPage'
 import { ClientsPage } from './pages/ClientsPage'
 import { IndustriesPage } from './pages/IndustriesPage'
 import { ContactPage } from './pages/ContactPage'
+import { MediaPage } from './pages/MediaPage'
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
           <Route path="advisors" element={<AdvisorsPage />} />
           <Route path="clients" element={<ClientsPage />} />
           <Route path="industries" element={<IndustriesPage />} />
+          <Route path="media" element={<MediaPage />} />
           <Route path="contact" element={<ContactPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>

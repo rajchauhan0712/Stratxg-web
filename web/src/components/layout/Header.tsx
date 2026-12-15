@@ -72,17 +72,27 @@ export function Header() {
         </nav>
 
         <div className="hidden lg:flex items-center gap-2">
-          {externalLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-display text-xs text-ink-muted hover:text-brand px-2 py-1.5 transition-colors"
-            >
-              {link.label}
-            </a>
-          ))}
+          {externalLinks.map((link) =>
+            link.href.startsWith('/') ? (
+              <Link
+                key={link.label}
+                to={link.href}
+                className="font-display text-xs text-ink-muted hover:text-brand px-2 py-1.5 transition-colors"
+              >
+                {link.label}
+              </Link>
+            ) : (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-display text-xs text-ink-muted hover:text-brand px-2 py-1.5 transition-colors"
+              >
+                {link.label}
+              </a>
+            ),
+          )}
         </div>
 
         <button
@@ -121,17 +131,28 @@ export function Header() {
                 </NavLink>
               ))}
               <div className="mt-3 pt-3 border-t border-line flex flex-wrap gap-2">
-                {externalLinks.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-display text-sm text-ink-muted px-3 py-2"
-                  >
-                    {link.label}
-                  </a>
-                ))}
+                {externalLinks.map((link) =>
+                  link.href.startsWith('/') ? (
+                    <Link
+                      key={link.label}
+                      to={link.href}
+                      onClick={() => setOpen(false)}
+                      className="font-display text-sm text-ink-muted px-3 py-2"
+                    >
+                      {link.label}
+                    </Link>
+                  ) : (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-display text-sm text-ink-muted px-3 py-2"
+                    >
+                      {link.label}
+                    </a>
+                  ),
+                )}
               </div>
             </nav>
           </motion.div>

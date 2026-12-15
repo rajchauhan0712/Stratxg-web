@@ -49,6 +49,12 @@ export const pageSeo = {
       'StratXG brings business consulting and digital transformation to infrastructure, energy, utilities, smart cities, manufacturing, healthcare, insurance and education.',
     path: '/industries',
   },
+  media: {
+    title: `Media & Newsroom | StratXG Business Consulting & Digital Transformation`,
+    description:
+      'News, recognitions, alliances and events from StratXG, a business consulting and digital transformation firm.',
+    path: '/media',
+  },
   contact: {
     title: `Contact | ${site.name}`,
     description:

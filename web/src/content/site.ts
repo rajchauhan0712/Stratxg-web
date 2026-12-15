@@ -25,13 +25,13 @@ export const navLinks = [
 export const externalLinks = [
   { label: 'Academy', href: `${site.legacyBaseUrl}/academy.php` },
   { label: 'VentureCap', href: `${site.legacyBaseUrl}/vc.php` },
-  { label: 'Media', href: `${site.legacyBaseUrl}/media.php` },
+  { label: 'Media', href: '/media' },
   { label: 'Login', href: `${site.legacyBaseUrl}/login.php` },
 ] as const
 
 export const footerExploreLinks = [
   { label: 'Academy', href: `${site.legacyBaseUrl}/academy.php` },
-  { label: 'Media', href: `${site.legacyBaseUrl}/media.php` },
+  { label: 'Media', href: '/media' },
   { label: 'VentureCap', href: `${site.legacyBaseUrl}/vc.php` },
   { label: 'Corporate responsibility', href: `${site.legacyBaseUrl}/csr.php` },
 ] as const
