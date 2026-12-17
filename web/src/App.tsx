@@ -6,10 +6,13 @@ import { AboutPage } from './pages/AboutPage'
 import { AboutNewPage } from './pages/AboutNewPage'
 import { AdvisorsPage } from './pages/AdvisorsPage'
 import { ClientsPage } from './pages/ClientsPage'
+import { ClientsOldPage } from './pages/ClientsOldPage'
 import { IndustriesPage } from './pages/IndustriesPage'
 import { ContactPage } from './pages/ContactPage'
 import { MediaPage } from './pages/MediaPage'
 import { AcademyPage } from './pages/AcademyPage'
+import { VentureCapPage } from './pages/VentureCapPage'
+import { VentureCapOldPage } from './pages/VentureCapOldPage'
 
 export default function App() {
   return (
@@ -21,8 +24,12 @@ export default function App() {
           <Route path="about-old" element={<AboutPage />} />
           <Route path="advisors" element={<AdvisorsPage />} />
           <Route path="clients" element={<ClientsPage />} />
+          <Route path="clients-old" element={<ClientsOldPage />} />
           <Route path="industries" element={<IndustriesPage />} />
           <Route path="academy" element={<AcademyPage />} />
+          <Route path="venturecap" element={<VentureCapPage />} />
+          <Route path="venturecap-old" element={<VentureCapOldPage />} />
+          <Route path="vc" element={<Navigate to="/venturecap" replace />} />
           <Route path="media" element={<MediaPage />} />
           <Route path="contact" element={<ContactPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />

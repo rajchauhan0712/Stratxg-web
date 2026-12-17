@@ -38,10 +38,16 @@ export const pageSeo = {
     path: '/advisors',
   },
   clients: {
+    title: `Clients & Partners | StratXG Business Consulting & Digital Transformation`,
+    description:
+      'StratXG is trusted by organisations in India and around the world, and works with an ecosystem of institutional, technology and strategic partners to deliver consulting and digital transformation.',
+    path: '/clients',
+  },
+  clientsOld: {
     title: `Clients | ${site.name}`,
     description:
       'Organizations that trust StratXG for consulting, digital transformation, and profitable growth.',
-    path: '/clients',
+    path: '/clients-old',
   },
   industries: {
     title: `Industries | StratXG Business Consulting & Digital Transformation`,
@@ -60,6 +66,18 @@ export const pageSeo = {
     description:
       'StratXG Academy offers accredited certifications and practical programs in Lean Six Sigma, project management, data and digital skills, leadership, and compliance and safety.',
     path: '/academy',
+  },
+  venturecap: {
+    title: `StratXG VentureCap: Venture Advisory for Startups and Growing Businesses`,
+    description:
+      'StratXG VentureCap helps startups and growing businesses build resilient, sustainable companies through emergent strategy, frugal innovation, business modelling, funding readiness, compliance and scale-up support.',
+    path: '/venturecap',
+  },
+  venturecapOld: {
+    title: `VentureCap | ${site.name}`,
+    description:
+      'StratXG Venture Capitalist helps startups and growing organisations with business modelling, funding, knowledge services, scalability and sustainable growth.',
+    path: '/venturecap-old',
   },
   contact: {
     title: `Contact | ${site.name}`,
