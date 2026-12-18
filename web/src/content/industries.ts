@@ -63,7 +63,7 @@ export const industriesPage = {
         'Digital procurement, document management and site safety',
       ],
       chips: ['Digital PMO', 'BSafe.ai', 'Document Management'],
-      cta: { label: 'Explore Infrastructure & EPC', link: { kind: 'legacy', slug: 'infra' } },
+      cta: { label: 'Explore Infrastructure & EPC', link: { kind: 'internal', to: '/industries/infra' } },
       accent: 'brand' as IndustryAccent,
     },
     {
@@ -78,7 +78,7 @@ export const industriesPage = {
         'Battery and asset lifecycle intelligence for renewables and e-mobility',
       ],
       chips: ['BSafe.ai', 'ESG & CBAM Intelligence', 'VoltCore'],
-      cta: { label: 'Discuss an energy engagement', link: { kind: 'internal', to: '/contact' } },
+      cta: { label: 'Explore Energy & Renewables', link: { kind: 'internal', to: '/industries/renewables' } },
       accent: 'accent' as IndustryAccent,
     },
     {
@@ -93,7 +93,7 @@ export const industriesPage = {
         'Energy management and field-force automation',
       ],
       chips: ['Revenue Assurance', 'Field Force Automation', 'Analytics'],
-      cta: { label: 'Explore Utilities', link: { kind: 'legacy', slug: 'utility' } },
+      cta: { label: 'Explore Utilities', link: { kind: 'internal', to: '/industries/utilities' } },
       accent: 'brandSoft' as IndustryAccent,
     },
     {
@@ -108,7 +108,7 @@ export const industriesPage = {
         'Municipal solid waste and waste-to-energy consulting',
       ],
       chips: ['Command Centre', 'AI Video Analytics', 'Waste-to-Energy'],
-      cta: { label: 'Explore Smart Cities', link: { kind: 'legacy', slug: 'smartcity' } },
+      cta: { label: 'Explore Smart Cities', link: { kind: 'internal', to: '/industries/smartcity' } },
       accent: 'accentDark' as IndustryAccent,
     },
     {
@@ -123,7 +123,7 @@ export const industriesPage = {
         'ERP and production tracking, including textile and apparel',
       ],
       chips: ['CirclX', 'BSafe.ai', 'Audit.ai', 'Textile ERP'],
-      cta: { label: 'Explore Manufacturing', link: { kind: 'legacy', slug: 'textile' } },
+      cta: { label: 'Explore Manufacturing', link: { kind: 'internal', to: '/industries/manufacturing' } },
       accent: 'brand' as IndustryAccent,
     },
     {
@@ -138,7 +138,7 @@ export const industriesPage = {
         'Quality accreditation readiness, clinical training and infection control',
       ],
       chips: ['Hospital Management System', 'Patient Apps', 'LearnXG'],
-      cta: { label: 'Explore Healthcare', link: { kind: 'legacy', slug: 'healthcare' } },
+      cta: { label: 'Explore Healthcare', link: { kind: 'internal', to: '/industries/healthcare' } },
       accent: 'accent' as IndustryAccent,
     },
     {
@@ -153,7 +153,7 @@ export const industriesPage = {
         'Revenue assurance, internal audit, risk and compliance',
       ],
       chips: ['Process Automation', 'Audit.ai', 'Digital Payments'],
-      cta: { label: 'Explore Insurance & Financial Services', link: { kind: 'legacy', slug: 'insurance' } },
+      cta: { label: 'Explore Insurance & Financial Services', link: { kind: 'internal', to: '/industries/bfsi' } },
       accent: 'brandSoft' as IndustryAccent,
     },
     {
@@ -168,7 +168,7 @@ export const industriesPage = {
         'Explainer videos, translation and localisation',
       ],
       chips: ['LearnXG', 'SCORM Content', 'Digital Academies'],
-      cta: { label: 'Explore Education & Learning', link: { kind: 'legacy', slug: 'edu' } },
+      cta: { label: 'Explore Education & Learning', link: { kind: 'internal', to: '/industries/education' } },
       accent: 'accentDark' as IndustryAccent,
     },
   ],
@@ -188,6 +188,20 @@ export const industriesPage = {
     eyebrow: 'Across every industry',
     title: 'Technology we bring to every sector',
     lead: 'Our in-house technology teams apply the right tools to each problem, and modernise legacy systems to reduce IT complexity.',
+    practices: [
+      {
+        tag: 'Cross-industry practice',
+        title: 'Technology & digital transformation',
+        body: 'IT assessments, AI, cloud and application modernisation, from roadmap to application management.',
+        to: '/technology',
+      },
+      {
+        tag: 'Cross-industry practice',
+        title: 'EHS & industrial safety',
+        body: 'EHS consulting, the BSafe.ai platform and training for high-risk work, wherever people work through contractors.',
+        to: '/industries/ehs',
+      },
+    ],
     items: [
       'Artificial Intelligence & ML',
       'Internet of Things',

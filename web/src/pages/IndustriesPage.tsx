@@ -127,6 +127,25 @@ export function IndustriesPage() {
 
       {/* CAPABILITIES STRIP */}
       <Section dark eyebrow={tech.eyebrow} title={tech.title} description={tech.lead}>
+        <div className="mb-10 grid gap-4 md:grid-cols-2">
+          {tech.practices.map((practice, i) => (
+            <Reveal key={practice.to} index={i} className="min-w-0 h-full">
+              <Link
+                to={practice.to}
+                className="group flex h-full flex-col rounded-2xl border border-white/12 bg-white/[0.06] p-6 transition-[background-color,border-color,transform] duration-[var(--duration-base)] ease-[var(--ease-out-quart)] hover:border-white/30 hover:bg-white/10 active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:p-7"
+              >
+                <p className="mb-2 font-display text-[11px] font-bold uppercase tracking-[0.12em] text-accent">
+                  {practice.tag}
+                </p>
+                <h3 className="font-display text-xl font-semibold text-white">{practice.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-white/70">{practice.body}</p>
+                <span className="mt-auto pt-5 font-display text-sm font-semibold text-accent transition-colors group-hover:text-white">
+                  Explore →
+                </span>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
         <div className="flex flex-wrap gap-2.5">
           {tech.items.map((item) => (
             <span
