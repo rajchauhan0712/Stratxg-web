@@ -26,7 +26,6 @@ export const externalLinks = [
   { label: 'Academy', href: '/academy' },
   { label: 'VentureCap', href: '/venturecap' },
   { label: 'Media', href: '/media' },
-  { label: 'Login', href: `${site.legacyBaseUrl}/login.php` },
 ] as const
 
 export const footerExploreLinks = [
