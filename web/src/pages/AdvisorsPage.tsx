@@ -221,6 +221,8 @@ export function AdvisorsPage() {
 }
 
 function PracticeGroup({ group }: { group: AdvisorGroup }) {
+  const advisorCount: number = group.people.length
+
   return (
     <section
       aria-labelledby={`practice-${group.id}`}
@@ -247,8 +249,7 @@ function PracticeGroup({ group }: { group: AdvisorGroup }) {
         <span
           className={`inline-flex shrink-0 self-start items-center rounded-full px-3 py-1 font-display text-xs font-semibold tabular-nums text-brand ${accentWash[group.accent]}`}
         >
-          {group.people.length}{' '}
-          {group.people.length === 1 ? 'advisor' : 'advisors'}
+          {advisorCount} {advisorCount === 1 ? 'advisor' : 'advisors'}
         </span>
       </header>
 
