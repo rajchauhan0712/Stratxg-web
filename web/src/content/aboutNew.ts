@@ -55,16 +55,30 @@ export const aboutNew = {
     lead: 'Our in-house R&D centre has built proprietary platforms that speed up delivery and keep value flowing after go-live.',
     items: [
       { name: 'BSafe.ai', body: 'AI-driven EHS and safety intelligence' },
-      { name: 'LearnXG', body: 'Learning management and digital academies' },
+      {
+        name: 'LearnXG',
+        body: 'Learning management and digital academies',
+        video: '/videos/lms-stratxg.mp4',
+        videoLabel: 'Watch the LearnXG walkthrough',
+      },
       { name: 'CirclX', body: 'Quality circles and zero-defect programs' },
-      { name: 'Audit.ai', body: 'Audit planning, execution and compliance' },
+      {
+        name: 'Audit.ai',
+        body: 'Audit planning, execution and compliance',
+        video: '/videos/audit-stratxg.mp4',
+        videoLabel: 'Watch the Audit.ai walkthrough',
+      },
       {
         name: 'Digital PMO',
         body: 'Program governance and performance dashboards',
+        video: '/videos/pmo-stratxg.mp4',
+        videoLabel: 'Watch the Digital PMO walkthrough',
       },
       {
         name: 'ESG & CBAM Intelligence',
         body: 'Emissions, sustainability and regulatory readiness',
+        video: '/videos/esg-stratxg.mp4',
+        videoLabel: 'Watch the ESG platform walkthrough',
       },
     ],
   },
@@ -115,7 +129,7 @@ export const aboutNew = {
       {
         name: 'Somdev Singh',
         role: 'Managing Director',
-        image: '/images/team/02.jpg',
+        image: '/images/team/01-somdev.jpg',
         linkedin: 'https://www.linkedin.com/in/somdev-singh-mle-92426112/',
         bio: "Somdev is a management consultant and transformation leader with 23 years of experience across telecom, financial services, IT-enabled services, utilities and infrastructure. He leads StratXG's work in business operations and transformation, disruptive innovation and process digitisation, and has led large programs in both B2B and B2C businesses. He holds a Leadership Excellence certification from Harvard, is a Certified Corporate Director, is PMP-trained and is a Lean Six Sigma Master Black Belt. He also serves as an Industry Mentor at VIT University.",
       },

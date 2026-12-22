@@ -6,7 +6,7 @@ export const site = {
   supportEmail: 'support@stratxg.com',
   phones: ['+(91) 976 921 1415', '+(91) 870 069 2070'],
   address:
-    'ILESEUM GLC Bavdhan 18 DSK Ranwara Rd, Pakharbaug Society, Ram Nagar, Bavdhan Pune. 411021',
+    'STRATXG CONSULTING PRIVATE LIMITED Sher-e-punjab, Andheri (East), Mumbai, Maharashtra 400093, India',
   logo: '/images/logo.png',
   logoWhite: '/images/logo-white.png',
   legacyBaseUrl:
