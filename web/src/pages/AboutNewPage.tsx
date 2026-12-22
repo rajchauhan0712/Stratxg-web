@@ -1,5 +1,7 @@
-import { useState } from 'react'
-import { ExternalLink } from 'lucide-react'
+import { useEffect, useId, useRef, useState } from 'react'
+import { CirclePlay, ExternalLink, VolumeX, X } from 'lucide-react'
+import { motion } from 'motion/react'
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import { about } from '../content/about'
 import { aboutNew } from '../content/aboutNew'
 import { pageSeo } from '../content/seo'
@@ -125,7 +127,22 @@ export function AboutNewPage() {
           </p>
         </header>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {platforms.items.map((item, i) => (
+          {platforms.items.map((item, i) =>
+            'video' in item ? (
+              <Reveal
+                key={item.name}
+                index={i % 3}
+                className="relative z-20 min-w-0"
+              >
+                <PlatformVideoCard
+                  name={item.name}
+                  body={item.body}
+                  video={item.video}
+                  videoLabel={item.videoLabel}
+                  dotClass={i % 2 === 0 ? 'bg-accent' : 'bg-brand'}
+                />
+              </Reveal>
+            ) : (
             <Reveal key={item.name} index={i % 3} className="min-w-0">
               <div className="flex h-full items-start gap-4 rounded-xl border border-line bg-surface-elevated p-5">
                 <span
@@ -142,7 +159,8 @@ export function AboutNewPage() {
                 </p>
               </div>
             </Reveal>
-          ))}
+            ),
+          )}
         </div>
       </Section>
 
@@ -284,6 +302,288 @@ export function AboutNewPage() {
         </div>
       </section>
     </>
+  )
+}
+
+const OPEN_DELAY_MS = 200
+const CLOSE_DELAY_MS = 160
+const POPOVER_MAX_WIDTH_PX = 448
+const VIEWPORT_GUTTER_PX = 20
+// Approximate popover height; below this much room above the card it opens downward.
+const POPOVER_SPACE_PX = 340
+
+type PopoverPlacement = {
+  side: 'top' | 'bottom'
+  offsetX: number
+  width: number
+  originX: number
+}
+
+type PlatformVideoCardProps = {
+  name: string
+  body: string
+  video: string
+  videoLabel: string
+  dotClass: string
+}
+
+function PlatformVideoCard({
+  name,
+  body,
+  video,
+  videoLabel,
+  dotClass,
+}: PlatformVideoCardProps) {
+  const reduced = usePrefersReducedMotion()
+  const popoverId = useId()
+  const wrapperRef = useRef<HTMLDivElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const timerRef = useRef<number | undefined>(undefined)
+  const [open, setOpen] = useState(false)
+  // Kept true through the exit animation; while false the popover is display:none
+  // so its stale position can't widen the page.
+  const [rendered, setRendered] = useState(false)
+  const [loaded, setLoaded] = useState(false)
+  const [muted, setMuted] = useState(false)
+  const [placement, setPlacement] = useState<PopoverPlacement>({
+    side: 'top',
+    offsetX: 0,
+    width: POPOVER_MAX_WIDTH_PX,
+    originX: POPOVER_MAX_WIDTH_PX / 2,
+  })
+
+  const clearTimer = () => window.clearTimeout(timerRef.current)
+
+  const show = () => {
+    clearTimer()
+    const rect = wrapperRef.current?.getBoundingClientRect()
+    if (rect) {
+      const viewport = document.documentElement.clientWidth
+      const width = Math.min(
+        POPOVER_MAX_WIDTH_PX,
+        viewport - VIEWPORT_GUTTER_PX * 2,
+      )
+      const centredLeft = rect.left + rect.width / 2 - width / 2
+      const left = Math.min(
+        Math.max(centredLeft, VIEWPORT_GUTTER_PX),
+        viewport - VIEWPORT_GUTTER_PX - width,
+      )
+      setPlacement({
+        side: rect.top < POPOVER_SPACE_PX ? 'bottom' : 'top',
+        offsetX: left - rect.left,
+        width,
+        originX: rect.left + rect.width / 2 - left,
+      })
+    }
+    setLoaded(true)
+    setRendered(true)
+    setOpen(true)
+  }
+
+  const hide = () => {
+    clearTimer()
+    setOpen(false)
+  }
+
+  const unmute = () => {
+    const el = videoRef.current
+    if (!el) return
+    el.muted = false
+    setMuted(false)
+    el.play().catch(() => {})
+  }
+
+  // Browsers only allow audible autoplay after the visitor has clicked or tapped
+  // the page; a bare hover is not enough, so fall back to muted playback.
+  useEffect(() => {
+    const el = videoRef.current
+    if (!el) return
+    if (!open) {
+      el.pause()
+      return
+    }
+    let cancelled = false
+    el.muted = false
+    el.play()
+      .then(() => {
+        if (!cancelled) setMuted(false)
+      })
+      .catch((err: DOMException) => {
+        if (cancelled || err.name !== 'NotAllowedError') return
+        el.muted = true
+        setMuted(true)
+        el.play().catch(() => {})
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [open])
+
+  useEffect(() => {
+    if (!open) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      triggerRef.current?.focus()
+    }
+    const onPointerDown = (e: PointerEvent) => {
+      if (!wrapperRef.current?.contains(e.target as Node)) setOpen(false)
+    }
+    document.addEventListener('keydown', onKeyDown)
+    document.addEventListener('pointerdown', onPointerDown)
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      document.removeEventListener('pointerdown', onPointerDown)
+    }
+  }, [open])
+
+  // Landscape video in a portrait phone's fullscreen is letterboxed to a sliver;
+  // rotate to landscape while fullscreen where the browser allows it (Android).
+  useEffect(() => {
+    const orientation = screen.orientation as ScreenOrientation & {
+      lock?: (o: 'landscape') => Promise<void>
+    }
+    const onFullscreenChange = () => {
+      const el = videoRef.current
+      if (!el || !orientation?.lock) return
+      if (document.fullscreenElement === el) {
+        if (el.videoWidth > el.videoHeight) {
+          orientation.lock('landscape').catch(() => {})
+        }
+      } else {
+        orientation.unlock?.()
+      }
+    }
+    document.addEventListener('fullscreenchange', onFullscreenChange)
+    return () =>
+      document.removeEventListener('fullscreenchange', onFullscreenChange)
+  }, [])
+
+  useEffect(() => () => window.clearTimeout(timerRef.current), [])
+
+  const { side, offsetX, width, originX } = placement
+  const shift = reduced ? 0 : side === 'top' ? 6 : -6
+
+  return (
+    <div
+      ref={wrapperRef}
+      className="relative h-full"
+      onPointerEnter={(e) => {
+        if (e.pointerType !== 'mouse') return
+        setLoaded(true)
+        clearTimer()
+        if (!open) timerRef.current = window.setTimeout(show, OPEN_DELAY_MS)
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType !== 'mouse') return
+        clearTimer()
+        timerRef.current = window.setTimeout(hide, CLOSE_DELAY_MS)
+      }}
+    >
+      <button
+        ref={triggerRef}
+        type="button"
+        aria-expanded={open}
+        aria-controls={popoverId}
+        onClick={() => (open ? unmute() : show())}
+        className="group flex h-full w-full items-start gap-4 rounded-xl border border-line bg-surface-elevated p-5 text-left transition-[border-color,background-color,transform] duration-[var(--duration-base)] ease-[var(--ease-out-quart)] hover:border-brand/25 hover:bg-white active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        <span
+          aria-hidden="true"
+          className={`mt-2 size-2.5 shrink-0 rounded-full ${dotClass}`}
+        />
+        <span className="min-w-0 text-sm text-ink-muted">
+          <strong className="block font-display text-base font-semibold text-brand [overflow-wrap:anywhere]">
+            {name}
+          </strong>
+          {body}
+          <span className="mt-2 flex items-center gap-1.5 font-display text-xs font-semibold text-brand transition-colors duration-[var(--duration-fast)] group-hover:text-accent-dark">
+            <CirclePlay size={14} aria-hidden="true" />
+            {videoLabel}
+          </span>
+        </span>
+      </button>
+
+      <div
+        className={`absolute z-30 ${side === 'top' ? 'bottom-full pb-3' : 'top-full pt-3'} ${open ? '' : 'pointer-events-none'} ${rendered ? '' : 'hidden'}`}
+        style={{ left: offsetX, width }}
+      >
+        <motion.div
+          id={popoverId}
+          role="group"
+          aria-label={`${name} video`}
+          initial={{ opacity: 0, scale: 0.96, y: shift, visibility: 'hidden' }}
+          animate={
+            open
+              ? {
+                  opacity: 1,
+                  scale: 1,
+                  y: 0,
+                  visibility: 'visible',
+                  transition: { duration: 0.2, ease: [0.25, 1, 0.5, 1] },
+                }
+              : {
+                  opacity: 0,
+                  scale: reduced ? 1 : 0.96,
+                  y: shift,
+                  transition: { duration: 0.15, ease: [0.25, 1, 0.5, 1] },
+                  transitionEnd: { visibility: 'hidden' },
+                }
+          }
+          onAnimationComplete={() => {
+            if (!open) setRendered(false)
+          }}
+          style={{
+            transformOrigin: `${originX}px ${side === 'top' ? '100%' : '0%'}`,
+          }}
+          className="overflow-hidden rounded-2xl border border-line bg-surface-elevated shadow-[0_24px_60px_-28px_rgba(54,17,52,0.55)]"
+        >
+          <div className="relative aspect-video bg-brand">
+            {loaded && (
+              <video
+                ref={videoRef}
+                src={video}
+                preload="metadata"
+                playsInline
+                controls
+                onVolumeChange={(e) => setMuted(e.currentTarget.muted)}
+                className="size-full bg-black object-contain"
+              />
+            )}
+            {open && muted && (
+              <button
+                type="button"
+                onClick={unmute}
+                className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1.5 font-display text-xs font-semibold text-white backdrop-blur-sm transition-[background-color,transform] duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] hover:bg-black/75 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                <VolumeX size={14} aria-hidden="true" />
+                Tap for sound
+              </button>
+            )}
+          </div>
+          <div className="flex items-center justify-between gap-3 px-4 py-3">
+            <p className="min-w-0 text-sm text-ink-muted">
+              <strong className="font-display font-semibold text-brand">
+                {name}
+              </strong>{' '}
+              · {body}
+            </p>
+            <button
+              type="button"
+              aria-label="Close video"
+              onClick={() => {
+                hide()
+                triggerRef.current?.focus()
+              }}
+              className="grid size-8 shrink-0 place-items-center rounded-full text-ink-muted transition-[background-color,color,transform] duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] hover:bg-brand/10 hover:text-brand active:scale-[0.95] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <X size={16} aria-hidden="true" />
+            </button>
+          </div>
+        </motion.div>
+      </div>
+    </div>
   )
 }
 

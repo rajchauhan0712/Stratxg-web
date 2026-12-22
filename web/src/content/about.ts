@@ -44,7 +44,7 @@ We embrace new ways of doing business through Digital Business Transformation, L
       {
         name: 'Somdev Singh',
         title: 'Managing Director',
-        image: '/images/team/02.jpg',
+        image: '/images/team/01-somdev.jpg',
         linkedin: 'https://www.linkedin.com/in/somdev-singh-mle-92426112/',
         bio: [
           'A certified Leader excellence from Harvard, Certified Corporate Director, PMP trained, Master Black Belt & Lean Specialist with 23 years of experience in Telecom, Financial, IT Enabled Services & Technology, Utilities, Infrastructure',
