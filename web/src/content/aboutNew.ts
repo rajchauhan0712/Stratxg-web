@@ -70,7 +70,7 @@ export const aboutNew = {
       {
         name: 'ESG & CBAM Intelligence',
         body: 'Emissions, sustainability and regulatory readiness',
-        video: '/videos/exg-stratxg.mp4',
+        video: '/videos/esg-stratxg.mp4',
         videoLabel: 'Watch the ESG platform walkthrough',
       },
     ],
