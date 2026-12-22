@@ -62,10 +62,17 @@ export const aboutNew = {
         videoLabel: 'Watch the LearnXG walkthrough',
       },
       { name: 'CirclX', body: 'Quality circles and zero-defect programs' },
-      { name: 'Audit.ai', body: 'Audit planning, execution and compliance' },
+      {
+        name: 'Audit.ai',
+        body: 'Audit planning, execution and compliance',
+        video: '/videos/audit-stratxg.mp4',
+        videoLabel: 'Watch the Audit.ai walkthrough',
+      },
       {
         name: 'Digital PMO',
         body: 'Program governance and performance dashboards',
+        video: '/videos/pmo-stratxg.mp4',
+        videoLabel: 'Watch the Digital PMO walkthrough',
       },
       {
         name: 'ESG & CBAM Intelligence',
