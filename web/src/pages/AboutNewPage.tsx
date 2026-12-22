@@ -26,6 +26,7 @@ export function AboutNewPage() {
   const { story, capabilities, platforms, credo, trust, leaders, why, cta } =
     aboutNew
   const seo = pageSeo.about
+  const [activeVideo, setActiveVideo] = useState<string | null>(null)
 
   return (
     <>
@@ -132,9 +133,18 @@ export function AboutNewPage() {
               <Reveal
                 key={item.name}
                 index={i % 3}
-                className="relative z-20 min-w-0"
+                className={`relative min-w-0 ${activeVideo === item.name ? 'z-30' : 'z-20'}`}
               >
                 <PlatformVideoCard
+                  onVisibleChange={(visible) =>
+                    setActiveVideo((current) =>
+                      visible
+                        ? item.name
+                        : current === item.name
+                          ? null
+                          : current,
+                    )
+                  }
                   name={item.name}
                   body={item.body}
                   video={item.video}
@@ -325,9 +335,11 @@ type PlatformVideoCardProps = {
   video: string
   videoLabel: string
   dotClass: string
+  onVisibleChange: (visible: boolean) => void
 }
 
 function PlatformVideoCard({
+  onVisibleChange,
   name,
   body,
   video,
@@ -378,6 +390,7 @@ function PlatformVideoCard({
     }
     setLoaded(true)
     setRendered(true)
+    onVisibleChange(true)
     setOpen(true)
   }
 
@@ -532,7 +545,9 @@ function PlatformVideoCard({
                 }
           }
           onAnimationComplete={() => {
-            if (!open) setRendered(false)
+            if (open) return
+            setRendered(false)
+            onVisibleChange(false)
           }}
           style={{
             transformOrigin: `${originX}px ${side === 'top' ? '100%' : '0%'}`,
