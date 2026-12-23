@@ -511,7 +511,7 @@ function PlatformVideoCard({
             {name}
           </strong>
           {body}
-          <span className="mt-2 flex items-center gap-1.5 font-display text-xs font-semibold text-brand transition-colors duration-[var(--duration-fast)] group-hover:text-accent-dark">
+          <span className="mt-2 flex items-center gap-1.5 font-display text-xs font-semibold text-accent-dark transition-colors duration-[var(--duration-fast)] group-hover:text-brand">
             <CirclePlay size={14} aria-hidden="true" />
             {videoLabel}
           </span>

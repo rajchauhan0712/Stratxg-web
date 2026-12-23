@@ -24,6 +24,25 @@ export const academy = {
     },
   },
 
+  portals: [
+    {
+      eyebrow: 'For interns',
+      title: 'Internship Portal',
+      body: 'Log in to access your internship tasks, learning and progress.',
+      label: 'Log in',
+      href: 'https://internship.learnxg.com/login',
+      icon: 'login' as const,
+    },
+    {
+      eyebrow: 'For students & campuses',
+      title: 'Campus to Corporate',
+      body: 'Industry-readiness programs that prepare students for their first role.',
+      label: 'Visit portal',
+      href: 'https://campus-to-corporate.learnxg.com/',
+      icon: 'graduation' as const,
+    },
+  ],
+
   trust: [
     { title: 'Globally accredited', detail: 'Lean Six Sigma by CSSC, USA' },
     { title: 'Top 10 L&D consultant', detail: 'Mumbai, Silicon India' },

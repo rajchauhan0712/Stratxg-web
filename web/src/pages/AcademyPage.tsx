@@ -2,8 +2,10 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import {
+  ArrowUpRight,
   Building2,
   GraduationCap,
+  LogIn,
   Monitor,
   UserRound,
 } from 'lucide-react'
@@ -59,6 +61,11 @@ const wayIcons = {
   monitor: Monitor,
 } as const
 
+const portalIcons = {
+  login: LogIn,
+  graduation: GraduationCap,
+} as const
+
 function resolveProgramHref(link: AcademyProgramLink) {
   if (link.kind === 'internal') return link.to
   if (link.kind === 'external') return link.href
@@ -70,6 +77,7 @@ export function AcademyPage() {
   const {
     pageTitle,
     ctas,
+    portals,
     trust,
     ways,
     catalogue,
@@ -158,6 +166,49 @@ export function AcademyPage() {
               </div>
             ))}
           </dl>
+        </div>
+      </section>
+
+      {/* LEARNER PORTALS */}
+      <section
+        aria-label="Learner portals"
+        className="border-b border-line bg-surface-elevated"
+      >
+        <div className="mx-auto grid w-full max-w-6xl gap-3 px-5 py-6 sm:grid-cols-2 md:gap-4 md:px-8 md:py-8">
+          {portals.map((portal) => {
+            const Icon = portalIcons[portal.icon]
+            return (
+              <a
+                key={portal.title}
+                href={portal.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-4 rounded-xl border border-line bg-surface p-5 transition-[border-color,box-shadow,transform] duration-[var(--duration-base)] ease-[var(--ease-out-quart)] hover:-translate-y-0.5 hover:border-brand/25 hover:shadow-[0_16px_38px_-24px_rgba(54,17,52,0.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                <span
+                  aria-hidden="true"
+                  className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-brand/[0.07] text-brand"
+                >
+                  <Icon size={20} strokeWidth={1.75} />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-display text-[11px] font-bold uppercase tracking-[0.14em] text-accent-dark">
+                    {portal.eyebrow}
+                  </span>
+                  <span className="mt-0.5 block font-display text-lg font-semibold text-brand">
+                    {portal.title}
+                  </span>
+                  <span className="mt-0.5 block text-sm leading-snug text-ink-muted">
+                    {portal.body}
+                  </span>
+                </span>
+                <span className="hidden shrink-0 items-center gap-1 font-display text-sm font-semibold text-brand transition-colors duration-[var(--duration-fast)] group-hover:text-accent-dark lg:inline-flex">
+                  {portal.label}
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </span>
+              </a>
+            )
+          })}
         </div>
       </section>
 
