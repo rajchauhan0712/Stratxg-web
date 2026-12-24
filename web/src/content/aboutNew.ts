@@ -61,7 +61,12 @@ export const aboutNew = {
         video: '/videos/lms-stratxg.mp4',
         videoLabel: 'Watch the LearnXG walkthrough',
       },
-      { name: 'CirclX', body: 'Quality circles and zero-defect programs' },
+      {
+        name: 'CirclX',
+        body: 'Quality circles and zero-defect programs',
+        video: '/videos/criclex_stratxg.mp4',
+        videoLabel: 'Watch the CirclX walkthrough',
+      },
       {
         name: 'Audit.ai',
         body: 'Audit planning, execution and compliance',
