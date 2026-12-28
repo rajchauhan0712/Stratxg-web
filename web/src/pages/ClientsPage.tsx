@@ -1,8 +1,27 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AnimatePresence, motion } from 'motion/react'
+import { motion } from 'motion/react'
+import {
+  ArrowDown,
+  ArrowRight,
+  Award,
+  Building2,
+  Cpu,
+  Globe,
+  GraduationCap,
+  Handshake,
+  HeartPulse,
+  Landmark,
+  MapPin,
+  Sun,
+  Wrench,
+  type LucideIcon,
+} from 'lucide-react'
 import {
   clientsNew,
+  type ClientGroup,
+  type ClientGroupId,
+  type ClientLogo,
   type ClientsAccent,
   type PartnerFilterId,
 } from '../content/clientsNew'
@@ -16,12 +35,10 @@ import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 const eyebrowLight =
   'font-display text-xs font-semibold uppercase tracking-[0.18em] text-accent-dark mb-3'
 
-const accentBar: Record<ClientsAccent, string> = {
-  brand: 'bg-brand',
-  accent: 'bg-accent',
-  brandSoft: 'bg-brand-soft',
-  accentDark: 'bg-accent-dark',
-}
+const focusRing =
+  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
+
+const ghostOnDark = `inline-flex items-center justify-center gap-2 rounded-md border border-white/30 font-display font-medium tracking-wide text-white transition-[transform,background-color,border-color] duration-[var(--duration-base)] ease-[var(--ease-out-quart)] hover:border-white hover:bg-white/10 active:scale-[0.97] ${focusRing}`
 
 const accentText: Record<ClientsAccent, string> = {
   brand: 'text-brand',
@@ -37,13 +54,6 @@ const accentTop: Record<ClientsAccent, string> = {
   accentDark: 'border-t-accent-dark',
 }
 
-const accentLeft: Record<ClientsAccent, string> = {
-  brand: 'border-l-brand',
-  accent: 'border-l-accent',
-  brandSoft: 'border-l-brand-soft',
-  accentDark: 'border-l-accent-dark',
-}
-
 const accentFill: Record<ClientsAccent, string> = {
   brand: 'bg-brand',
   accent: 'bg-accent',
@@ -52,10 +62,32 @@ const accentFill: Record<ClientsAccent, string> = {
 }
 
 const accentBadge: Record<ClientsAccent, string> = {
-  brand: 'bg-brand text-white',
-  accent: 'bg-accent text-ink',
-  brandSoft: 'bg-brand-soft text-white',
-  accentDark: 'bg-accent-dark text-white',
+  brand: 'bg-brand/10 text-brand',
+  accent: 'bg-accent/20 text-ink',
+  brandSoft: 'bg-brand-soft/10 text-brand-soft',
+  accentDark: 'bg-accent-dark/15 text-ink',
+}
+
+const groupIcon: Record<ClientGroupId, LucideIcon> = {
+  mnc: Globe,
+  domestic: Building2,
+}
+
+const trackIcon: Record<Exclude<PartnerFilterId, 'all'>, LucideIcon> = {
+  data: Cpu,
+  health: HeartPulse,
+  fin: Landmark,
+  iot: MapPin,
+  energy: Sun,
+}
+
+type PartnerWithIcon = (typeof clientsNew.partnerWith.items)[number]['icon']
+
+const partnerWithIcon: Record<PartnerWithIcon, LucideIcon> = {
+  technology: Cpu,
+  implementation: Wrench,
+  channel: Handshake,
+  academic: GraduationCap,
 }
 
 export function ClientsPage() {
@@ -70,13 +102,26 @@ export function ClientsPage() {
     partnerWith,
     cta,
   } = clientsNew
+  const [clientFilter, setClientFilter] = useState<'all' | ClientGroupId>('all')
   const [filter, setFilter] = useState<PartnerFilterId>('all')
   const reduced = usePrefersReducedMotion()
+
+  const totalClients = wall.groups.reduce((sum, g) => sum + g.items.length, 0)
+  const visibleGroups =
+    clientFilter === 'all'
+      ? wall.groups
+      : wall.groups.filter((group) => group.id === clientFilter)
 
   const visiblePartners =
     filter === 'all'
       ? ecosystem.items
       : ecosystem.items.filter((item) => item.track === filter)
+
+  const swap = {
+    initial: reduced ? false : { opacity: 0, y: 6 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.2, ease: [0.23, 1, 0.32, 1] as const },
+  }
 
   return (
     <>
@@ -108,31 +153,30 @@ export function ClientsPage() {
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
             <Button to="/contact" variant="onDark">
-              Become our next success story →
+              Become our next success story
+              <ArrowRight aria-hidden="true" className="size-4" />
             </Button>
-            <a
-              href="#partners"
-              className="inline-flex items-center justify-center gap-2 rounded-md border border-white/30 px-5 py-2.5 font-display text-sm font-medium tracking-wide text-white transition-[transform,background-color,border-color] duration-[var(--duration-base)] ease-[var(--ease-out-quart)] hover:border-white hover:bg-white/10 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              Explore our partner ecosystem
+            <a href="#clients" className={`${ghostOnDark} px-5 py-2.5 text-sm`}>
+              See our clients
+              <ArrowDown aria-hidden="true" className="size-4" />
             </a>
           </div>
-          <div className="mt-4 flex flex-wrap gap-1.5">
+          <ul aria-label="Countries we work in" className="mt-4 flex flex-wrap gap-1.5">
             {geo.map((place) => (
-              <span
+              <li
                 key={place}
                 className="inline-flex items-center rounded-full border border-white/30 px-3 py-1 font-display text-xs font-medium text-white md:py-1.5 md:text-sm"
               >
                 {place}
-              </span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
       {/* CLIENT WALL */}
-      <Section>
-        <header className="mb-10 max-w-3xl">
+      <Section id="clients" className="scroll-mt-16">
+        <header className="mb-8 max-w-3xl">
           <p className={eyebrowLight}>{wall.eyebrow}</p>
           <h2 className="text-3xl md:text-4xl text-balance text-ink">
             {wall.title}
@@ -141,13 +185,60 @@ export function ClientsPage() {
             {wall.lead}
           </p>
         </header>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {wall.items.map((item, i) => (
-            <Reveal key={item.name} index={i % 3} className="min-w-0 h-full">
-              <ClientTile item={item} />
-            </Reveal>
-          ))}
+
+        <div className="mb-8 grid overflow-hidden rounded-2xl border border-line bg-surface-elevated lg:grid-cols-[auto_minmax(0,1fr)]">
+          <div
+            role="group"
+            aria-label="Filter clients"
+            className="grid grid-cols-3 divide-x divide-line"
+          >
+            <ClientStatFilter
+              label="All clients"
+              count={totalClients}
+              active={clientFilter === 'all'}
+              onClick={() => setClientFilter('all')}
+            />
+            {wall.groups.map((group) => (
+              <ClientStatFilter
+                key={group.id}
+                label={group.statLabel}
+                count={group.items.length}
+                active={clientFilter === group.id}
+                onClick={() => setClientFilter(group.id)}
+              />
+            ))}
+          </div>
+          <div className="flex flex-col justify-center border-t border-line px-5 py-4 lg:border-t-0 lg:border-l lg:px-7">
+            <p className="font-display text-sm text-ink-muted">{wall.sectorsLabel}</p>
+            <ul className="mt-2 flex flex-wrap gap-1.5">
+              {wall.sectors.map((sector) => (
+                <li
+                  key={sector}
+                  className="rounded-full bg-brand/[0.06] px-2.5 py-1 font-display text-xs font-medium text-brand"
+                >
+                  {sector}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
+
+        <motion.div key={clientFilter} {...swap}>
+          <div className="mb-5 flex flex-wrap gap-x-8 gap-y-3">
+            {visibleGroups.map((group) => (
+              <ClientGroupLegend key={group.id} group={group} />
+            ))}
+          </div>
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+            {visibleGroups.flatMap((group) =>
+              group.items.map((item) => (
+                <li key={item.name} className="min-w-0">
+                  <ClientTile item={item} group={group} />
+                </li>
+              )),
+            )}
+          </ul>
+        </motion.div>
       </Section>
 
       {/* TESTIMONIALS */}
@@ -185,7 +276,7 @@ export function ClientsPage() {
 
           <div className="grid gap-6">
             {testimonials.items.map((item, i) => (
-              <Reveal key={item.name} index={i} className="min-w-0">
+              <Reveal key={item.name} index={i} className="min-w-0 h-full">
                 <article
                   className={`flex h-full flex-col rounded-2xl border border-line border-t-4 bg-surface p-6 ${accentTop[item.accent]}`}
                 >
@@ -197,7 +288,7 @@ export function ClientsPage() {
                   <blockquote className="mt-2.5 text-[15px] leading-relaxed text-ink">
                     “{item.quote}”
                   </blockquote>
-                  <div className="mt-5">
+                  <div className="mt-auto pt-5">
                     <PersonChip
                       name={item.name}
                       role={item.role}
@@ -223,23 +314,21 @@ export function ClientsPage() {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {institutional.items.map((item, i) => (
             <Reveal key={item.name} index={i % 3} className="min-w-0 h-full">
-              <article
-                className={`flex h-full flex-col rounded-2xl border-t-4 bg-white/[0.06] p-6 ${accentTop[item.accent]}`}
-              >
-                {'logo' in item && item.logo ? (
-                  <div className="mb-4 flex h-14 w-fit max-w-full items-center rounded-lg bg-white px-3 py-1.5">
+              <article className="flex h-full flex-col rounded-2xl border border-white/10 border-t-4 border-t-accent bg-white/[0.06] p-6">
+                <div className="mb-5 flex h-16 w-36 max-w-full items-center justify-center rounded-lg bg-white px-3 py-2">
+                  {'logo' in item && item.logo ? (
                     <img
                       src={item.logo}
                       alt=""
-                      className="max-h-10 max-w-[150px] object-contain object-left"
+                      loading="lazy"
+                      decoding="async"
+                      className="max-h-12 max-w-full object-contain"
                     />
-                  </div>
-                ) : null}
-                <p
-                  className={`font-display text-[11px] font-bold uppercase tracking-[0.12em] ${
-                    item.accent === 'brand' ? 'text-accent' : accentText[item.accent]
-                  }`}
-                >
+                  ) : (
+                    <Award aria-hidden="true" className="size-8 text-brand" />
+                  )}
+                </div>
+                <p className="font-display text-[11px] font-bold uppercase tracking-[0.12em] text-accent">
                   {item.kicker}
                 </p>
                 <h3 className="mt-1.5 font-display text-lg font-semibold text-white">
@@ -257,68 +346,47 @@ export function ClientsPage() {
       {/* PARTNER ECOSYSTEM */}
       <Section
         id="partners"
-        className="scroll-mt-20 bg-surface-elevated"
+        className="scroll-mt-16 bg-surface-elevated"
         eyebrow={ecosystem.eyebrow}
         title={ecosystem.title}
         description={ecosystem.lead}
       >
         <div
-          role="tablist"
+          role="group"
           aria-label="Filter partners by category"
-          className="mb-10 flex flex-wrap gap-2"
+          className="-mx-5 mb-8 flex gap-2 overflow-x-auto px-5 py-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
         >
-          {ecosystem.filters.map((tab) => {
-            const isActive = filter === tab.id
-            const count =
-              tab.id === 'all'
-                ? ecosystem.items.length
-                : ecosystem.items.filter((item) => item.track === tab.id)
-                    .length
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                tabIndex={isActive ? 0 : -1}
-                onClick={() => setFilter(tab.id)}
-                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 font-display text-sm transition-[background-color,color,border-color,transform] duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-                  isActive
-                    ? 'border-brand bg-brand text-white'
-                    : 'border-line bg-surface text-ink-muted hover:border-brand/30 hover:text-brand'
-                }`}
-              >
-                {tab.label}
-                <span
-                  className={`rounded-full px-1.5 py-0.5 text-[11px] font-semibold tabular-nums leading-none ${
-                    isActive
-                      ? 'bg-white/15 text-white'
-                      : 'bg-line/80 text-ink-muted'
-                  }`}
-                >
-                  {count}
-                </span>
-              </button>
-            )
-          })}
+          {ecosystem.filters.map((tab) => (
+            <FilterChip
+              key={tab.id}
+              label={tab.label}
+              count={
+                tab.id === 'all'
+                  ? ecosystem.items.length
+                  : ecosystem.items.filter((item) => item.track === tab.id).length
+              }
+              active={filter === tab.id}
+              onClick={() => setFilter(tab.id)}
+            />
+          ))}
         </div>
 
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={filter}
-            initial={reduced ? false : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduced ? undefined : { opacity: 0, y: -6 }}
-            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
-          >
-            {visiblePartners.map((partner, i) => (
-              <Reveal key={partner.name} index={i % 3} className="min-w-0 h-full">
-                <PartnerCard partner={partner} />
-              </Reveal>
-            ))}
-          </motion.div>
-        </AnimatePresence>
+        <p className="sr-only" aria-live="polite">
+          Showing {visiblePartners.length}{' '}
+          {visiblePartners.length === 1 ? 'partner' : 'partners'}
+        </p>
+
+        <motion.ul
+          key={filter}
+          {...swap}
+          className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          {visiblePartners.map((partner) => (
+            <li key={partner.name} className="min-w-0">
+              <PartnerCard partner={partner} />
+            </li>
+          ))}
+        </motion.ul>
       </Section>
 
       {/* PARTNER WITH US */}
@@ -328,43 +396,55 @@ export function ClientsPage() {
         description={partnerWith.lead}
       >
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {partnerWith.items.map((item, i) => (
-            <Reveal key={item.title} index={i % 3} className="min-w-0 h-full">
-              <article
-                className={`h-full rounded-2xl border border-line border-l-4 bg-surface-elevated p-6 ${accentLeft[item.accent]}`}
-              >
-                <h3 className="font-display text-base font-semibold text-brand">
-                  {item.title}
-                </h3>
-                <p className="mt-1 text-sm leading-relaxed text-ink-muted">
-                  {item.body}
-                </p>
-              </article>
-            </Reveal>
-          ))}
+          {partnerWith.items.map((item, i) => {
+            const Icon = partnerWithIcon[item.icon]
+            return (
+              <Reveal key={item.title} index={i % 3} className="min-w-0 h-full">
+                <article className="relative h-full overflow-hidden rounded-2xl border border-line bg-surface-elevated p-6">
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-x-0 top-0 h-1 ${accentFill[item.accent]}`}
+                  />
+                  <span
+                    aria-hidden="true"
+                    className={`mb-4 grid size-10 place-items-center rounded-lg ${accentBadge[item.accent]}`}
+                  >
+                    <Icon className="size-5" />
+                  </span>
+                  <h3 className="font-display text-base font-semibold text-brand">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1 text-sm leading-relaxed text-ink-muted">
+                    {item.body}
+                  </p>
+                </article>
+              </Reveal>
+            )
+          })}
         </div>
       </Section>
 
       {/* CTA */}
       <section className="pt-4 pb-12 md:pt-8 md:pb-16">
         <div className="mx-auto w-full max-w-6xl px-5 md:px-8">
-          <div className="relative overflow-hidden rounded-2xl bg-brand px-8 py-12 text-center text-white md:px-14 md:py-14">
+          <div className="relative overflow-hidden rounded-2xl bg-brand px-6 py-12 text-center text-white sm:px-8 md:px-14 md:py-14">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-accent/12 blur-2xl"
             />
             <div className="relative mx-auto max-w-2xl">
               <h2 className="text-3xl md:text-4xl text-balance">{cta.title}</h2>
-              <p className="mt-4 text-lg leading-relaxed text-white/70">
+              <p className="mt-4 text-lg leading-relaxed text-white/75">
                 {cta.body}
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <Button to={cta.primary.to} variant="onDark" size="lg">
-                  {cta.primary.label} →
+                  {cta.primary.label}
+                  <ArrowRight aria-hidden="true" className="size-4" />
                 </Button>
                 <Link
                   to={cta.secondary.to}
-                  className="inline-flex items-center justify-center gap-2 rounded-md border border-white/30 px-7 py-3.5 font-display text-base font-medium tracking-wide text-white transition-[transform,background-color,border-color] duration-[var(--duration-base)] ease-[var(--ease-out-quart)] hover:border-white hover:bg-white/10 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className={`${ghostOnDark} px-7 py-3.5 text-base`}
                 >
                   {cta.secondary.label}
                 </Link>
@@ -377,74 +457,182 @@ export function ClientsPage() {
   )
 }
 
-type WallItem = (typeof clientsNew.wall.items)[number]
 type Partner = (typeof clientsNew.ecosystem.items)[number]
 
-function ClientTile({ item }: { item: WallItem }) {
-  const [logoFailed, setLogoFailed] = useState(false)
-  const showLogo = 'logo' in item && Boolean(item.logo) && !logoFailed
+function FilterChip({
+  label,
+  count,
+  active,
+  onClick,
+}: {
+  label: string
+  count: number
+  active: boolean
+  onClick: () => void
+}) {
+  return (
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      className={`inline-flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2 text-left font-display text-sm transition-[background-color,color,border-color,transform] duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] active:scale-[0.97] ${focusRing} ${
+        active
+          ? 'border-brand bg-brand text-white'
+          : 'border-line bg-surface-elevated text-ink-muted hover:border-brand/30 hover:text-brand'
+      }`}
+    >
+      {label}
+      <span
+        className={`rounded-full px-1.5 py-0.5 text-[11px] font-semibold tabular-nums leading-none ${
+          active ? 'bg-white/15 text-white' : 'bg-line/80 text-ink-muted'
+        }`}
+      >
+        {count}
+      </span>
+    </button>
+  )
+}
+
+function ClientStatFilter({
+  label,
+  count,
+  active,
+  onClick,
+}: {
+  label: string
+  count: number
+  active: boolean
+  onClick: () => void
+}) {
+  return (
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      className={`relative flex cursor-pointer flex-col items-start justify-start gap-1.5 px-3 py-4 text-left font-display transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-accent sm:px-7 sm:py-5 ${
+        active ? 'bg-brand text-white' : 'text-brand hover:bg-brand/[0.04]'
+      }`}
+    >
+      <span className="text-2xl font-semibold leading-none tabular-nums sm:text-3xl">
+        {count}
+      </span>
+      <span className={`text-xs sm:text-sm ${active ? 'text-white/85' : 'text-ink-muted'}`}>
+        {label}
+      </span>
+      {active ? (
+        <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 bg-accent" />
+      ) : null}
+    </button>
+  )
+}
+
+function ClientGroupLegend({ group }: { group: ClientGroup }) {
+  const Icon = groupIcon[group.id]
 
   return (
-    <article className="flex h-full min-h-[7.5rem] flex-col items-center justify-center rounded-2xl border border-line bg-surface-elevated px-4 py-5 text-center transition-[border-color,box-shadow,transform] duration-[var(--duration-base)] ease-[var(--ease-out-quart)] hover:border-brand/25 hover:shadow-[0_16px_38px_-24px_rgba(54,17,52,0.35)] hover:-translate-y-0.5">
-      {showLogo ? (
-        <img
-          src={item.logo}
-          alt=""
-          className="mb-3 max-h-12 max-w-[80%] object-contain"
-          onError={() => setLogoFailed(true)}
-        />
-      ) : null}
-      <strong className="font-display text-base font-semibold leading-snug text-brand [overflow-wrap:anywhere]">
-        {item.name}
-      </strong>
-      <span
-        className={`mt-1.5 font-display text-[11px] font-bold uppercase tracking-[0.08em] ${accentText[item.accent]}`}
-      >
-        {item.sector}
-      </span>
+    <div className="flex items-center gap-2.5">
       <span
         aria-hidden="true"
-        className={`mt-3 h-0.5 w-8 rounded-full ${accentBar[item.accent]}`}
-      />
-    </article>
+        className={`grid size-8 shrink-0 place-items-center rounded-lg ${
+          group.id === 'mnc' ? 'bg-brand text-white' : 'bg-accent text-ink'
+        }`}
+      >
+        <Icon className="size-4" />
+      </span>
+      <p className="font-display text-sm text-ink-muted">
+        <span className="font-semibold text-brand">{group.title}</span>
+        <span aria-hidden="true"> · </span>
+        {group.subtitle}
+      </p>
+    </div>
+  )
+}
+
+function ClientTile({ item, group }: { item: ClientLogo; group: ClientGroup }) {
+  const [logoFailed, setLogoFailed] = useState(false)
+  const showLogo = Boolean(item.logo) && !logoFailed
+
+  return (
+    <figure
+      className={`flex h-full flex-col items-center rounded-xl border border-line border-b-[3px] bg-surface-elevated px-3 pt-4 pb-3 text-center transition-[border-color] duration-[var(--duration-base)] ease-[var(--ease-out-quart)] hover:border-x-brand/30 hover:border-t-brand/30 ${
+        group.id === 'mnc' ? 'border-b-brand/70' : 'border-b-accent'
+      }`}
+    >
+      <div className="flex h-16 w-full items-center justify-center">
+        {showLogo ? (
+          <img
+            src={item.logo}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="max-h-16 max-w-[88%] object-contain"
+            onError={() => setLogoFailed(true)}
+          />
+        ) : (
+          <span aria-hidden="true" className="flex flex-col items-center font-display">
+            <strong
+              className={`font-bold leading-tight text-brand ${
+                item.wordmark ? 'text-3xl tracking-wide' : 'text-base'
+              }`}
+            >
+              {item.wordmark?.text ?? item.name}
+            </strong>
+            {item.wordmark ? (
+              <span className="mt-1 text-[11px] font-medium uppercase tracking-[0.14em] text-accent-dark">
+                {item.wordmark.sub}
+              </span>
+            ) : null}
+          </span>
+        )}
+      </div>
+      <figcaption className="mt-3 flex min-h-8 items-center font-display text-xs font-medium leading-snug text-ink-muted [overflow-wrap:anywhere]">
+        <span>
+          {item.name}
+          <span className="sr-only"> ({group.title})</span>
+        </span>
+      </figcaption>
+    </figure>
   )
 }
 
 function PartnerCard({ partner }: { partner: Partner }) {
   const [logoFailed, setLogoFailed] = useState(false)
   const showLogo = 'logo' in partner && Boolean(partner.logo) && !logoFailed
+  const TrackIcon = trackIcon[partner.track]
 
   return (
-    <article className="flex h-full flex-col rounded-2xl border border-line bg-surface p-6 transition-[border-color,box-shadow,transform] duration-[var(--duration-base)] ease-[var(--ease-out-quart)] hover:border-brand/25 hover:shadow-[0_16px_38px_-24px_rgba(54,17,52,0.35)] hover:-translate-y-0.5">
-      <div className="mb-3 flex items-start justify-between gap-3">
-        <div className="flex min-h-11 min-w-0 items-center">
-          {showLogo ? (
-            <img
-              src={partner.logo}
-              alt=""
-              className="max-h-10 max-w-[150px] object-contain object-left"
-              onError={() => setLogoFailed(true)}
-            />
-          ) : (
-            <strong className="font-display text-lg font-semibold text-brand [overflow-wrap:anywhere]">
-              {partner.name}
-            </strong>
-          )}
-        </div>
-        <span
-          className={`inline-flex shrink-0 rounded-md px-2 py-0.5 font-display text-[11px] font-bold uppercase tracking-[0.06em] ${accentBadge[partner.accent]}`}
-        >
-          {partner.category}
-        </span>
+    <article className="flex h-full flex-col rounded-2xl border border-line bg-surface p-6 transition-[border-color] duration-[var(--duration-base)] ease-[var(--ease-out-quart)] hover:border-brand/30">
+      <div className="flex h-20 items-center justify-center rounded-xl border border-line/70 bg-white px-4">
+        {showLogo ? (
+          <img
+            src={partner.logo}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="max-h-14 max-w-[70%] object-contain"
+            onError={() => setLogoFailed(true)}
+          />
+        ) : (
+          <span
+            aria-hidden="true"
+            className="grid size-12 place-items-center rounded-full bg-brand/[0.07] text-brand"
+          >
+            <TrackIcon className="size-6" />
+          </span>
+        )}
       </div>
-      {showLogo ? (
-        <h3 className="mb-2 font-display text-base font-semibold text-brand">
-          {partner.name}
-        </h3>
-      ) : null}
-      <p className="text-sm leading-relaxed text-ink-muted">{partner.body}</p>
+      <span
+        className={`mt-5 inline-flex self-start rounded-md px-2 py-0.5 font-display text-[11px] font-bold uppercase tracking-[0.06em] ${accentBadge[partner.accent]}`}
+      >
+        {partner.category}
+      </span>
+      <h3 className="mt-2 font-display text-lg font-semibold leading-snug text-brand">
+        {partner.name}
+      </h3>
+      <p className="mt-2 text-sm leading-relaxed text-ink-muted">{partner.body}</p>
       {'location' in partner && partner.location ? (
-        <p className="mt-3 font-display text-sm font-semibold text-brand">
+        <p className="mt-auto flex items-center gap-1.5 pt-4 font-display text-sm font-medium text-brand">
+          <MapPin aria-hidden="true" className="size-4 text-accent-dark" />
           {partner.location}
         </p>
       ) : null}
